@@ -1,0 +1,58 @@
+{
+  "rubric_version": "tcfrta0005_2025_scientific_rubric_v1",
+  "title": "Operational rubric for science-video attribute evidence extraction",
+  "source_standard": {
+    "identifier": "T/CFRTA 0005-2025",
+    "title": "科普视听内容分类及分级评价体系",
+    "use": "Manual, atomic operationalization for evidence extraction; it is not a reproduction of the full standard."
+  },
+  "attribute_note": "science_info, topic_importance and science_access operationalize scientific-content criteria. content_interest remains a project target because the existing annotation scheme assigns it to the Scientific Branch; it is not claimed to be a scientific criterion in the standard.",
+  "science_info": {
+    "high": [
+      {"criterion_id": "INFO_H_01", "criterion": "字幕明确呈现可识别的科学概念、科学原理、科学方法或科技实践信息。"},
+      {"criterion_id": "INFO_H_02", "criterion": "字幕对概念的含义、机制、因果关系、应用或边界条件给出具体解释，而非只罗列名词。"}
+    ],
+    "medium": [
+      {"criterion_id": "INFO_M_01", "criterion": "字幕围绕科学相关主题提供事实、案例或现象描述，但解释深度有限。"}
+    ],
+    "low": [
+      {"criterion_id": "INFO_L_01", "criterion": "字幕仅提及科学相关名词或结论，缺少可识别的知识性展开。"}
+    ]
+  },
+  "topic_importance": {
+    "high": [
+      {"criterion_id": "TOPIC_H_01", "criterion": "字幕把主题与公共健康、安全、民生、生态环境、国家发展或重要社会问题建立明确联系。"},
+      {"criterion_id": "TOPIC_H_02", "criterion": "字幕呈现科技前沿、重大科学进展或具有广泛现实影响的科学议题。"}
+    ],
+    "medium": [
+      {"criterion_id": "TOPIC_M_01", "criterion": "字幕说明主题与日常生活、公众常见疑问或实际应用有关。"}
+    ],
+    "low": [
+      {"criterion_id": "TOPIC_L_01", "criterion": "字幕未给出主题重要性、应用背景或社会关联的可追溯信息。"}
+    ]
+  },
+  "science_access": {
+    "high": [
+      {"criterion_id": "ACCESS_H_01", "criterion": "字幕使用日常语言、分步说明或清晰定义来解释科学内容。"},
+      {"criterion_id": "ACCESS_H_02", "criterion": "字幕通过类比、示例、问答或具体场景帮助受众理解抽象概念。"}
+    ],
+    "medium": [
+      {"criterion_id": "ACCESS_M_01", "criterion": "字幕出现专业术语，同时提供部分释义、上下文解释或可理解的表达。"}
+    ],
+    "low": [
+      {"criterion_id": "ACCESS_L_01", "criterion": "字幕连续使用未解释的专业术语、缩略语或高度压缩的表述。"}
+    ]
+  },
+  "content_interest": {
+    "high": [
+      {"criterion_id": "INTEREST_H_01", "criterion": "字幕采用问题、悬念、反差、故事、案例或意外现象等方式组织内容。"},
+      {"criterion_id": "INTEREST_H_02", "criterion": "字幕直接邀请受众思考、互动，或把科学问题置于具体人物和生活情境中。"}
+    ],
+    "medium": [
+      {"criterion_id": "INTEREST_M_01", "criterion": "字幕包含具体事例、比较或可感知后果，使主题具有叙事或体验线索。"}
+    ],
+    "low": [
+      {"criterion_id": "INTEREST_L_01", "criterion": "字幕主要是平铺的术语或结论陈述，未呈现可追溯的叙事、情境或互动线索。"}
+    ]
+  }
+}

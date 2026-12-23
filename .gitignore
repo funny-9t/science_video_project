@@ -1,0 +1,68 @@
+# Python
+/*.csv
+/tmp/
+/archive/staging/
+/experiments/aesthetic_prompt_a2/
+/data/
+/*.pdf
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.jsonl
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific - outputs (large generated files)
+/data/inference_bundle/
+/data/external/
+/data/videos/
+/data/*.csv
+/outputs/
+/cache/
+/.venv
+
+# Model files (large pre-trained weights)
+chinese-robeta-wwm-ext/
+faster-whisper-large-v2/
+openaiclip-vit-large-patch14/
+
+# COVER outputs
+cover_outputs/
+
+# Logs
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment files
+.env
+*.env.local
+
+# Generated experiment artifacts
+experiments/**/cache/
+experiments/**/training/
+*.pt

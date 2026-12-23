@@ -1,0 +1,105 @@
+{
+  "rubric_version": "tcfrta0005_2025_four_attribute_strict_v2",
+  "prompt_version": "rubric-evidence-v2",
+  "cache_filename": "rubric_evidence_v2_video_keyed.jsonl",
+  "cache_key_schema": "video-id-plus-prompt-input-v1",
+  "title": "Strict four-attribute operational rubric for source-grounded scientific-video evidence extraction",
+  "source_standard": {
+    "identifier": "T/CFRTA 0005-2025",
+    "title": "科普视听内容分类及分级评价体系",
+    "scope": "Only Section 6.2.1, 6.2.2, 6.2.3 and 6.3.1 are operationalized. This resource is not a reproduction of the complete standard."
+  },
+  "attribute_note": "science_info, topic_importance and science_access correspond to the three scientific evaluation indicators. content_interest corresponds to the artistic evaluation indicator in Section 6.3.1 and remains here only because the project annotation scheme places it in the Scientific Branch.",
+  "input_evidence_contract": {
+    "allowed_sources": ["video title", "ASR transcript"],
+    "forbidden_inference": ["Do not infer visual presentation, sound design, actual audience response, platform dissemination, factual correctness, or an overall grade from text alone.", "Do not treat missing, empty, truncated, or noisy ASR text as evidence for level III."],
+    "span_rule": "Every evidence span must be an exact contiguous excerpt from the title or ASR transcript.",
+    "task_rule": "Extract evidence for listed criteria only. Do not assign I/II/III, a score, a label, or a final quality judgement."
+  },
+  "level_order": ["level_i", "level_ii", "level_iii"],
+  "level_definitions": {
+    "level_i": "团标 I 级：达到该指标的最高层级要求。",
+    "level_ii": "团标 II 级：具备一定相关内容或效果，但未达到 I 级要求。",
+    "level_iii": "团标 III 级：相关内容、转化或趣味性不足。仅在存在正向可追溯反证时提取，不能由文本缺失推断。"
+  },
+  "science_info": {
+    "standard_section": "6.2.1",
+    "standard_dimension": "科普信息量",
+    "scope_limit": "仅从文本中提取科学内容的数量、解释深度，以及可识别的科学精神、思想、方法或知识线索；不核验科学事实真伪。",
+    "decision_rules": [
+      "I 级证据应同时体现实质性科学内容和对概念、原理、方法、机制或科技实践的充分解释；单个术语、口号或结论不能单独支持 I 级。",
+      "II 级证据可体现一定科学内容或有限解释，但不得同时满足 I 级的内容丰富与充分解释条件。",
+      "III 级只在文本可明确追溯到科学内容不足、仅有空泛结论或缺少知识展开时提取；转写缺失不得作为 III 级证据。"
+    ],
+    "level_i": [
+      {"criterion_id": "INFO_I_01", "criterion": "文本呈现多个可区分的科学概念、原理、方法、科技实践或知识点，并形成实质性科学内容。", "required_evidence": "至少两个彼此可区分的科学信息单元，或一个信息单元的多层展开。", "exclusion": "仅罗列多个术语、机构名或产品名而无知识关系说明，不计入本条。"},
+      {"criterion_id": "INFO_I_02", "criterion": "文本对科学概念、原理、方法、机制、因果关系、应用或边界作出充分解释，能识别科学精神、科学思想、科学方法或科学知识的传达。", "required_evidence": "出现定义、机制、因果、步骤、条件、比较或应用中的至少一种解释关系。", "exclusion": "只给出结论、宣传语或未经展开的知识断言，不计入本条。"}
+    ],
+    "level_ii": [
+      {"criterion_id": "INFO_II_01", "criterion": "文本包含可识别的科学主题、事实、现象、案例或知识点，并对其中部分内容作出有限说明。", "required_evidence": "存在至少一个具体且可追溯的科学信息单元。", "exclusion": "没有科学信息，仅出现泛化的“科学”“研究”“专家”等词语，不计入本条。"}
+    ],
+    "level_iii": [
+      {"criterion_id": "INFO_III_01", "criterion": "文本可追溯地表现为只给出空泛结论、口号或孤立术语，未展开任何可识别的科学知识关系。", "required_evidence": "必须引用体现空泛或孤立陈述的原文；仅当原文足以显示该问题时使用。", "exclusion": "转写为空、过短、截断或噪声时不得使用本条。"}
+    ]
+  },
+  "topic_importance": {
+    "standard_section": "6.2.2",
+    "standard_dimension": "选题重要性",
+    "scope_limit": "仅从文本中提取选题与现实生活、时效性、创新性、国家发展或人民美好生活的明确关联；实际受众参与和共鸣不能由文本单独确认。",
+    "decision_rules": [
+      "I 级证据应显示选题紧密联系现实，并明确呈现时效性、创新性、国家发展、民生福祉或重要现实议题中的至少一项；不得凭主题名称自动升级。",
+      "II 级证据应显示选题与生活、实际问题或公众关切存在可追溯联系，但缺少 I 级的紧密现实联系或重要性要素。",
+      "III 级只在文本明确显示主题脱离现实语境、没有可识别应用或社会关联时提取；不能由未提及背景直接推断。"
+    ],
+    "level_i": [
+      {"criterion_id": "TOPIC_I_01", "criterion": "文本明确把科学主题与当前现实问题、时效性议题、科技创新、国家发展、民生福祉或重要公共议题相联系。", "required_evidence": "原文出现具体的现实对象、时间语境、公共议题、创新进展或发展需求。", "exclusion": "仅笼统声称“很重要”“很有意义”而未说明关联对象，不计入本条。"},
+      {"criterion_id": "TOPIC_I_02", "criterion": "文本通过具体生活后果、问题情境或受众关切说明选题为何值得关注。", "required_evidence": "必须可定位到问题、影响对象、使用场景或现实后果。", "exclusion": "不得把模型主观推测的受众共鸣当作证据。"}
+    ],
+    "level_ii": [
+      {"criterion_id": "TOPIC_II_01", "criterion": "文本说明科学主题与日常生活、常见实际问题、应用场景或公众疑问有关，但重要性阐释有限。", "required_evidence": "至少一个可追溯的生活、应用或问题语境。", "exclusion": "只有抽象主题名称且未说明生活或应用关联，不计入本条。"}
+    ],
+    "level_iii": [
+      {"criterion_id": "TOPIC_III_01", "criterion": "文本明确呈现为脱离现实生活和实际问题的抽象陈述，且没有提供任何可识别的应用、背景或社会关联。", "required_evidence": "必须引用显示其抽象、封闭表述的原文。", "exclusion": "标题或转写未交代背景、文本缺失或文本过短，均不得使用本条。"}
+    ]
+  },
+  "science_access": {
+    "standard_section": "6.2.3",
+    "standard_dimension": "科普通俗性",
+    "scope_limit": "仅评估可从文本观察到的专业内容转化、术语解释和可理解表达；不评估画面演示、配音语速或受众实际理解程度。",
+    "decision_rules": [
+      "I 级证据应同时显示存在高度专业的科学来源或内容线索，以及将其转化为易懂解释的明确做法；只有口语化而无专业内容对象，不足以支持 I 级。",
+      "II 级证据显示对专业内容已有部分解释，但仍存在未解释术语、表达压缩或理解障碍。",
+      "III 级只在原文可追溯地显示直接使用晦涩、论文式或高度专业表述且缺乏转化时提取；不得根据转写长度或模型主观感受判断。"
+    ],
+    "level_i": [
+      {"criterion_id": "ACCESS_I_01", "criterion": "文本明确涉及论文、科技成果、前沿发现或其他高度专业科学内容，并将其转述为可理解的概念、机制、步骤、类比、示例或生活化说明。", "required_evidence": "同一证据组中应能定位专业内容对象及其解释或转化关系。", "exclusion": "只出现专业名词、论文名称或“通俗易懂”等自我声明，不计入本条。"},
+      {"criterion_id": "ACCESS_I_02", "criterion": "文本通过定义、分步拆解、因果说明、类比、例子、问答或具体情境，显著降低抽象科学内容的理解门槛。", "required_evidence": "原文应呈现至少一种具体解释策略及其对象。", "exclusion": "泛泛重复同义词而未解释概念，不计入本条。"}
+    ],
+    "level_ii": [
+      {"criterion_id": "ACCESS_II_01", "criterion": "文本对部分专业术语或专业内容给出释义、上下文或通俗表达，但仍保留未解释术语、压缩表述或不完整转化。", "required_evidence": "应同时有部分解释线索和剩余理解障碍线索。", "exclusion": "只有专业术语或只有一般性叙述，均不足以支持本条。"}
+    ],
+    "level_iii": [
+      {"criterion_id": "ACCESS_III_01", "criterion": "文本直接堆叠论文式、学术式或高度专业的术语、缩略语、公式化结论，未见相应释义或转化。", "required_evidence": "必须引用至少一个未解释的高度专业表达，并说明同一局部上下文未见解释。", "exclusion": "单个常见术语、含有后续解释的术语或 ASR 识别错误，不计入本条。"}
+    ]
+  },
+  "content_interest": {
+    "standard_section": "6.3.1",
+    "standard_dimension": "内容趣味性",
+    "scope_limit": "该项在团标中属于艺术性评价。文本证据只能识别知识与娱乐结合、叙事生动性或受众导向线索，不能确认画面、音乐、表演及实际受众偏好。",
+    "decision_rules": [
+      "I 级证据应体现科学知识传播与可识别的娱乐化、生动化或参与式组织相结合；单一提问、口号或无知识内容的故事不能单独支持 I 级。",
+      "II 级证据可体现信息传达和有限的事例、比较、叙事或体验线索，但缺少 I 级的知识娱乐融合或生动组织。",
+      "III 级只在文本可追溯地表现为机械、平铺或纯术语式传达，且没有可识别的叙事、情境、比较或互动设计时提取；不得由 ASR 缺失推断。"
+    ],
+    "level_i": [
+      {"criterion_id": "INTEREST_I_01", "criterion": "文本把具体科学知识与问题、悬念、反差、故事、案例、人物、生活情境或互动引导结合，形成可识别的寓教于乐或生动传播组织。", "required_evidence": "同一证据组须同时含有知识内容和至少一种生动、娱乐或参与式组织线索。", "exclusion": "脱离科学知识的纯娱乐叙述，或仅有知识罗列而无组织线索，不计入本条。"},
+      {"criterion_id": "INTEREST_I_02", "criterion": "文本以具体事例、可感知后果、比较、情境或提问引导受众持续理解科学问题。", "required_evidence": "必须能定位到具体事例、情境、比较、后果或面向受众的引导。", "exclusion": "不得把未在文本中出现的实际受众喜好或互动效果作为证据。"}
+    ],
+    "level_ii": [
+      {"criterion_id": "INTEREST_II_01", "criterion": "文本以较平实方式传递科学信息，并包含有限的具体事例、比较、现象描述或体验线索，但整体生动性和吸引力线索有限。", "required_evidence": "至少存在一个具体化表达，但未同时满足 I 级的知识娱乐融合条件。", "exclusion": "没有任何具体化或叙事线索的纯结论陈述，不计入本条。"}
+    ],
+    "level_iii": [
+      {"criterion_id": "INTEREST_III_01", "criterion": "文本可追溯地表现为连续的术语、定义或结论平铺，未呈现叙事、情境、比较、案例或互动组织。", "required_evidence": "必须引用显示机械平铺的原文，并限于该原文足以支持时使用。", "exclusion": "文本短、ASR 缺失、视频可能依赖画面或声音表达时，不得使用本条。"}
+    ]
+  }
+}
